@@ -140,16 +140,20 @@ for (int m : marks) {
  [6,[1,1,70],'70 qualifies. Add one to count and 70 to sum.'],
  [6,[2,2,155],'85 qualifies too. The new total is 70 + 85.'],
  [4,[3,2,155],'30 does not qualify. Two marks passed, with a total of 155.']);
-lesson(3,'What does a class describe?', '3:3–8, 10–17','profile',`class StudentProfile {
+lesson(3,'What does a class describe?', '3:3–8, 10–17;4:6','profile',`class StudentProfile {
   String name;
   int gpa;
   boolean active;
 }
-StudentProfile s =
-    new StudentProfile();`,
+StudentProfile a = new StudentProfile();
+a.name = "Ahmad"; a.gpa = 80; a.active = true;
+StudentProfile b = new StudentProfile();
+b.name = "Sara"; b.gpa = 70;`,
  [1,['StudentProfile','name','gpa','active'],'A class defines a type. Fields describe state, while methods describe actions. This excerpt shows the fields.'],
- [7,['Ahmad','Ahmad','80','true'],'new creates an object. The variable s holds a reference. Here is the first example profile after its fields are filled.'],
- [7,['Sara','Sara','70','false'],'The same design supports another object with different values. Dot notation, such as s.name, reads an accessible member.']);
+ [6,['a','null','0','false'],'The new object starts with default field values. The variable a holds a reference to it.'],
+ [7,['a','Ahmad','80','true'],'Dot notation selects a field on an object. These three assignments fill in Ahmad’s profile.'],
+ [8,['b','null','0','false'],'The second new creates a separate object with its own default values. Ahmad’s profile stays unchanged.'],
+ [9,['b','Sara','70','false'],'Only b.name and b.gpa are assigned. Sara’s active field keeps its default value, false.']);
 lesson(3,'What goes in and what comes back?', '3:17–25;8:13','flow',`int twice(int n) {
   return n * 2;
 }

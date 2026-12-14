@@ -24,7 +24,7 @@ function figure(type,d){
     case 'array':return arrayCells(d[0],d[1])+`<b>${d[2]}</b>`;
     case 'matrix':return `<div class="matrix">${Array.from({length:6},(_,i)=>node(i+1,d===i)).join('')}</div><b>m[${Math.floor(d/3)}][${d%3}] = ${d+1}</b>`;
     case 'marks':return arrayCells([45,70,85,30],d[0])+row(metric('Count',d[1])+metric('Sum',d[2]),'pair compact');
-    case 'profile':return `<div class="profile"><b>StudentProfile</b>${['name','gpa','active'].map((k,i)=>row(`<span>${k}</span><strong>${d[0]==='StudentProfile'?['String','int','boolean'][i]:d[i+1]}</strong>`)).join('')}</div>`;
+    case 'profile':return `<div class="profile"><b>StudentProfile${d[0]==='StudentProfile'?'':' '+safe(d[0])}</b>${['name','gpa','active'].map((k,i)=>row(`<span>${k}</span><strong>${d[0]==='StudentProfile'?['String','int','boolean'][i]:d[i+1]}</strong>`)).join('')}</div>`;
     case 'access':return `<div class="access">${['Same class','Same package','Outside subclass','Unrelated outside'].map((a,i)=>row(`<span>${a}</span><b>${i<=3-d?(i===2&&d===1?'Limited':'Yes'):'No'}</b>`,i<=3-d?'allowed':'')).join('')}</div>`;
     case 'static':return graph(node('Item.count = '+d,true),row([0,1].map(i=>`<div class="instance ${i>=d?'empty':''}"><img src="art/6.webp" alt="">${i?'b':'a'}</div>`).join(''),'ends'));
     case 'link':return row(node(d?'s':'s = null',true)+`<div class="${d?'':'cut'}">${arrow}</div><div class="instance"><img src="art/6.webp" alt="">Student</div>`);
